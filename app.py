@@ -8,7 +8,7 @@ import wave
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from piper import PiperVoice
@@ -37,6 +37,16 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Zoe TTS", lifespan=lifespan)
+
+
+@app.get("/")
+def root() -> dict[str, str]:
+    return {"service": "zoe-tts", "health": "/health", "tts": "POST /tts"}
+
+
+@app.get("/favicon.ico")
+def favicon() -> Response:
+    return Response(status_code=204)
 
 
 class TTSRequest(BaseModel):
