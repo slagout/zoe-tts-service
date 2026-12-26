@@ -1,0 +1,6 @@
+# Pinned for reproducible App Platform builds.
+# piper 1.2.0 exposes PiperVoice.synthesize, not synthesize_wav/SynthesisConfig.
+fastapi==0.115.*
+uvicorn[standard]==0.32.*
+piper-tts==1.2.0
+piper-phonemize==1.1.0

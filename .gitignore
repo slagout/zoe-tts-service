@@ -1,0 +1,8 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Voice files are fetched by the Dockerfile at build time.
+voices/*.onnx
+voices/*.json
+!voices/.gitkeep

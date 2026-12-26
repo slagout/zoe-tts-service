@@ -1,0 +1,32 @@
+name: zoe-tts
+region: nyc
+
+services:
+  - name: tts
+    dockerfile_path: Dockerfile
+    source_dir: .
+    http_port: 8080
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    routes:
+      - path: /
+    envs:
+      - key: PORT
+        value: "8080"
+        scope: RUN_TIME
+        type: GENERAL
+      - key: DEFAULT_VOICE
+        value: en_US-amy-medium
+        scope: RUN_TIME
+        type: GENERAL
+      - key: VOICE_DIR
+        value: /app/voices
+        scope: RUN_TIME
+        type: GENERAL
+    health_check:
+      http_path: /health
+      initial_delay_seconds: 20
+      period_seconds: 10
+      timeout_seconds: 5
+      failure_threshold: 6
+      success_threshold: 1
